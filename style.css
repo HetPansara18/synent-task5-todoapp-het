@@ -1,0 +1,166 @@
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+    font-family:Arial, Helvetica, sans-serif;
+
+}
+
+
+
+body{
+
+    height:100vh;
+
+    background:#111;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+}
+
+
+
+
+.container{
+
+    width:400px;
+
+    background:#1b1b1b;
+
+    padding:30px;
+
+    border-radius:15px;
+
+}
+
+
+
+h1{
+
+    text-align:center;
+
+    color:#00bcd4;
+
+    margin-bottom:25px;
+
+}
+
+
+
+
+.input-box{
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+
+
+input{
+
+    flex:1;
+
+    padding:12px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:5px;
+
+}
+
+
+
+
+button{
+
+    padding:12px 20px;
+
+    border:none;
+
+    background:#00bcd4;
+
+    cursor:pointer;
+
+    border-radius:5px;
+
+}
+
+
+
+
+#count{
+
+    margin:20px 0px;
+
+}
+
+
+
+
+li{
+
+    list-style:none;
+
+    background:#292929;
+
+    margin-top:10px;
+
+    padding:12px;
+
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+
+    border-radius:5px;
+
+
+}
+
+
+
+
+
+li span{
+
+    cursor:pointer;
+
+}
+
+
+
+.completed{
+
+    text-decoration:line-through;
+
+    color:gray;
+
+}
+
+
+
+
+.delete{
+
+    color:red;
+
+    cursor:pointer;
+
+}
