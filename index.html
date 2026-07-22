@@ -1,62 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-    <title>To Do App</title>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Priority Task Matrix</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
-
 </head>
-
-
 <body>
 
+    <div class="todo-wrapper">
+        <div class="todo-container">
+            <!-- App Header -->
+            <div class="app-header">
+                <div>
+                    <h1>Task Matrix</h1>
+                    <p class="current-date" id="currentDate">Sunday, July 19</p>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-radial-placeholder">
+                        <span id="progressText">0%</span>
+                    </div>
+                </div>
+            </div>
 
-<div class="container">
+            <!-- Task Progress Bar -->
+            <div class="progress-bar-wrapper">
+                <div class="progress-bar-fill" id="progressBar"></div>
+            </div>
 
+            <!-- Task Creation Form -->
+            <div class="input-section">
+                <div class="input-box">
+                    <i class="fas fa-plus-circle input-icon"></i>
+                    <input type="text" id="taskInput" placeholder="Add a new challenge...">
+                </div>
+                
+                <div class="select-box">
+                    <select id="prioritySelect">
+                        <option value="low">Low Priority</option>
+                        <option value="medium" selected>Medium Priority</option>
+                        <option value="high">High Priority</option>
+                    </select>
+                    <i class="fas fa-chevron-down select-arrow"></i>
+                </div>
 
-    <h1>My To-Do List</h1>
+                <button class="add-btn" onclick="addTask()">
+                    <i class="fas fa-plus"></i> Add
+                </button>
+            </div>
 
+            <!-- Search and Filter Panel -->
+            <div class="filter-panel">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Search tasks..." oninput="filterAndSearchTasks()">
+                </div>
+                
+                <div class="filter-tabs">
+                    <button class="tab-btn active" data-filter="all" onclick="setFilter('all')">All</button>
+                    <button class="tab-btn" data-filter="active" onclick="setFilter('active')">Active</button>
+                    <button class="tab-btn" data-filter="completed" onclick="setFilter('completed')">Done</button>
+                </div>
+            </div>
 
-    <div class="input-box">
+            <!-- Stats Label -->
+            <div class="stats-row">
+                <span id="count">0 tasks left</span>
+                <span class="clear-all-btn" onclick="clearCompleted()">Clear Completed</span>
+            </div>
 
-        <input 
-        type="text" 
-        id="taskInput" 
-        placeholder="Enter your task">
-
-
-        <button onclick="addTask()">
-            Add
-        </button>
-
-
+            <!-- Task List -->
+            <ul id="taskList" class="task-list">
+                <!-- Items injected by JS -->
+            </ul>
+        </div>
     </div>
 
+    <!-- Edit Task Inline Modal Overlay -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-card">
+            <h2>Edit Task</h2>
+            <div class="edit-field-group">
+                <input type="text" id="editTaskInput">
+                <select id="editPrioritySelect">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+            </div>
+            <div class="edit-modal-actions">
+                <button class="modal-btn-cancel" onclick="closeEditModal()">Cancel</button>
+                <button class="modal-btn-save" onclick="saveEditedTask()">Save Changes</button>
+            </div>
+        </div>
+    </div>
 
-
-    <p id="count">
-        Total Tasks : 0
-    </p>
-
-
-
-    <ul id="taskList">
-
-
-    </ul>
-
-
-
-</div>
-
-
-
-<script src="script.js"></script>
-
-
+    <script src="script.js"></script>
 </body>
-
-
 </html>
